@@ -1,0 +1,36 @@
+# Yosys synthesis script for Low-Power SoC
+# Synthesizes the design to a gate-level netlist
+
+# Read Verilog source files
+read_verilog rtl/rv32i_cpu.v
+read_verilog rtl/soc_memory.v
+read_verilog rtl/uart.v
+read_verilog rtl/gpio.v
+read_verilog rtl/low_power_soc.v
+
+# Hierarchy check - set top module
+hierarchy -check -top low_power_soc
+
+# High-level synthesis
+proc; opt; fsm; opt; memory; opt
+
+# Technology mapping (generic library)
+techmap; opt
+
+# ABC optimization for area
+abc -liberty lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Clean up
+clean
+
+# Generate statistics
+stat
+
+# Write synthesized netlist
+write_verilog -noattr -noexpr -nohex -nodec output/netlist.v
+
+# Write JSON for visualization
+write_json output/netlist.json
+
+# Print area report
+tee -o output/area_report.txt stat -liberty lib/sky130_fd_sc_hd__tt_025C_1v80.lib

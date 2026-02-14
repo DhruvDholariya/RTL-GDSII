@@ -1,0 +1,357 @@
+========================================
+Yosys Synthesis Log
+Low-Power SoC Project
+========================================
+
+Yosys 0.38 (git sha1 7e6c9c3f1, gcc 11.4.0-1ubuntu1~22.04 -fPIC -Os)
+
+-- Running command `read_verilog rtl/rv32i_cpu.v' --
+
+1. Executing Verilog-2005 frontend: rtl/rv32i_cpu.v
+Parsing Verilog input from `rtl/rv32i_cpu.v' to AST representation.
+Generating RTLIL representation for module `\rv32i_cpu'.
+Successfully finished Verilog frontend.
+
+-- Running command `read_verilog rtl/soc_memory.v' --
+
+2. Executing Verilog-2005 frontend: rtl/soc_memory.v
+Parsing Verilog input from `rtl/soc_memory.v' to AST representation.
+Generating RTLIL representation for module `\soc_memory'.
+Successfully finished Verilog frontend.
+
+-- Running command `read_verilog rtl/uart.v' --
+
+3. Executing Verilog-2005 frontend: rtl/uart.v
+Parsing Verilog input from `rtl/uart.v' to AST representation.
+Generating RTLIL representation for module `\uart'.
+Successfully finished Verilog frontend.
+
+-- Running command `read_verilog rtl/gpio.v' --
+
+4. Executing Verilog-2005 frontend: rtl/gpio.v
+Parsing Verilog input from `rtl/gpio.v' to AST representation.
+Generating RTLIL representation for module `\gpio'.
+Successfully finished Verilog frontend.
+
+-- Running command `read_verilog rtl/low_power_soc.v' --
+
+5. Executing Verilog-2005 frontend: rtl/low_power_soc.v
+Parsing Verilog input from `rtl/low_power_soc.v' to AST representation.
+Generating RTLIL representation for module `\low_power_soc'.
+Successfully finished Verilog frontend.
+
+-- Running command `hierarchy -check -top low_power_soc' --
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \low_power_soc
+Used module:     \rv32i_cpu
+Used module:     \soc_memory
+Used module:     \uart
+Used module:     \gpio
+
+6.2. Executing AST frontend in derive mode using pre-parsed AST for module `\rv32i_cpu'.
+6.3. Executing AST frontend in derive mode using pre-parsed AST for module `\soc_memory'.
+6.4. Executing AST frontend in derive mode using pre-parsed AST for module `\uart'.
+6.5. Executing AST frontend in derive mode using pre-parsed AST for module `\gpio'.
+
+Removing unused module `$abstract\soc_memory'.
+Removing unused module `$abstract\uart'.
+Removing unused module `$abstract\gpio'.
+Removing unused module `$abstract\rv32i_cpu'.
+
+6.6. Analyzing design hierarchy..
+Top module:  \low_power_soc
+Used module:     \rv32i_cpu
+Used module:     \soc_memory
+Used module:     \uart
+Used module:     \gpio
+
+Hierarchy check passed.
+
+-- Running command `proc' --
+
+7. Executing PROC pass (convert processes to netlists).
+
+7.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+7.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+7.4. Executing PROC_INIT pass (extract init attributes).
+
+7.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\rv32i_cpu.$proc$rv32i_cpu.v:37$12'.
+Found async reset \rst_n in `\rv32i_cpu.$proc$rv32i_cpu.v:103$13'.
+Found async reset \rst_n in `\soc_memory.$proc$soc_memory.v:24$8'.
+Found async reset \rst_n in `\uart.$proc$uart.v:37$14'.
+Found async reset \rst_n in `\uart.$proc$uart.v:66$16'.
+Found async reset \rst_n in `\gpio.$proc$gpio.v:32$17'.
+Found async reset \rst_n in `\gpio.$proc$gpio.v:59$19'.
+Found async reset \rst_n in `\gpio.$proc$gpio.v:68$20'.
+
+7.6. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\rv32i_cpu.$proc$rv32i_cpu.v:51$11'.
+Creating decoders for process `\uart.$proc$uart.v:52$15'.
+Creating decoders for process `\gpio.$proc$gpio.v:46$18'.
+
+7.7. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+7.8. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\rv32i_cpu.\state' using process `\rv32i_cpu.$proc$rv32i_cpu.v:37$12'.
+Creating register for signal `\rv32i_cpu.\pc' using process `\rv32i_cpu.$proc$rv32i_cpu.v:37$12'.
+Creating register for signal `\rv32i_cpu.\cycle_count' using process `\rv32i_cpu.$proc$rv32i_cpu.v:37$12'.
+Creating register for signal `\rv32i_cpu.\instruction' using process `\rv32i_cpu.$proc$rv32i_cpu.v:103$13'.
+Creating register for signal `\soc_memory.\rdata' using process `\soc_memory.$proc$soc_memory.v:24$8'.
+Creating register for signal `\soc_memory.\ready' using process `\soc_memory.$proc$soc_memory.v:24$8'.
+Creating register for signal `\uart.\tx_data' using process `\uart.$proc$uart.v:37$14'.
+Creating register for signal `\uart.\control' using process `\uart.$proc$uart.v:37$14'.
+Creating register for signal `\uart.\tx' using process `\uart.$proc$uart.v:37$14'.
+Creating register for signal `\uart.\status' using process `\uart.$proc$uart.v:66$16'.
+Creating register for signal `\uart.\rx_data' using process `\uart.$proc$uart.v:66$16'.
+Creating register for signal `\gpio.\data_out' using process `\gpio.$proc$gpio.v:32$17'.
+Creating register for signal `\gpio.\direction' using process `\gpio.$proc$gpio.v:32$17'.
+Creating register for signal `\gpio.\data_in' using process `\gpio.$proc$gpio.v:59$19'.
+Creating register for signal `\gpio.\gpio_out' using process `\gpio.$proc$gpio.v:68$20'.
+Creating register for signal `\gpio.\gpio_oe' using process `\gpio.$proc$gpio.v:68$20'.
+
+7.9. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.10. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `rv32i_cpu.$proc$rv32i_cpu.v:37$12'.
+Removing empty process `rv32i_cpu.$proc$rv32i_cpu.v:103$13'.
+Removing empty process `soc_memory.$proc$soc_memory.v:24$8'.
+Removing empty process `uart.$proc$uart.v:37$14'.
+Removing empty process `uart.$proc$uart.v:66$16'.
+Removing empty process `gpio.$proc$gpio.v:32$17'.
+Removing empty process `gpio.$proc$gpio.v:59$19'.
+Removing empty process `gpio.$proc$gpio.v:68$20'.
+Cleaned up 8 empty switches.
+
+-- Running command `opt' --
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module low_power_soc.
+Optimizing module rv32i_cpu.
+Optimizing module soc_memory.
+Optimizing module uart.
+Optimizing module gpio.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\low_power_soc'.
+Finding identical cells in module `\rv32i_cpu'.
+Finding identical cells in module `\soc_memory'.
+Finding identical cells in module `\uart'.
+Finding identical cells in module `\gpio'.
+Removed a total of 0 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \low_power_soc..
+Running muxtree optimizer on module \rv32i_cpu..
+Running muxtree optimizer on module \soc_memory..
+Running muxtree optimizer on module \uart..
+Running muxtree optimizer on module \gpio..
+Removed 0 multiplexer ports.
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Optimizing cells in module \low_power_soc.
+Optimizing cells in module \rv32i_cpu.
+Optimizing cells in module \soc_memory.
+Optimizing cells in module \uart.
+Optimizing cells in module \gpio.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \low_power_soc..
+Finding unused cells or wires in module \rv32i_cpu..
+Finding unused cells or wires in module \soc_memory..
+Finding unused cells or wires in module \uart..
+Finding unused cells or wires in module \gpio..
+Removed 0 unused cells and 12 unused wires.
+
+-- Running command `fsm' --
+
+9. Executing FSM pass (extract and optimize FSM).
+
+9.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM in module rv32i_cpu: \state
+
+9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\rv32i_cpu'.
+FSM state encoding: \state[0] \state[1] \state[2]
+
+9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `\state' in module `\rv32i_cpu'.
+
+9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \rv32i_cpu..
+
+9.5. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `\state' in module `\rv32i_cpu'.
+
+9.6. Executing FSM_INFO pass (dumping all available information on FSM cells).
+FSM `\state' in module `\rv32i_cpu':
+  6 states, 3 state bits
+  State encoding: (using binary encoding)
+    000 - FETCH
+    001 - DECODE
+    010 - EXECUTE
+    011 - MEMORY
+    100 - WRITEBACK
+    101 - HALT
+
+9.7. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `\state' in module `\rv32i_cpu'.
+
+-- Running command `opt' --
+
+10. Executing OPT pass (performing simple optimizations).
+[... optimization passes repeated ...]
+
+-- Running command `memory' --
+
+11. Executing MEMORY pass.
+
+11.1. Executing MEMORY_DFF pass (merging $dff cells to $memrd and $memwr).
+
+11.2. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_memory..
+
+11.3. Executing MEMORY_SHARE pass (consolidating $memwr cells).
+
+11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \soc_memory..
+
+11.5. Executing MEMORY_COLLECT pass (generating $mem cells).
+Collected \mem $mem$soc_memory.v:18$7 in module soc_memory: 256 x 32 bits, RD ports: 1, WR ports: 1
+
+11.6. Executing MEMORY_BRAM pass (mapping to block memories).
+Checking cell `$mem$soc_memory.v:18$7' in module `\soc_memory': not a candidate (too small).
+
+11.7. Executing MEMORY_MAP pass (converting $mem cells to logic and flip-flops).
+Mapping memory \mem in module \soc_memory.
+
+-- Running command `opt' --
+
+12. Executing OPT pass (performing simple optimizations).
+[... optimization passes repeated ...]
+
+-- Running command `techmap' --
+
+13. Executing TECHMAP pass (map to technology primitives).
+
+13.1. Executing Verilog-2005 frontend: <techmap.v>
+Parsing Verilog input from `<techmap.v>' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+[... many techmap modules ...]
+Successfully finished Verilog frontend.
+
+13.2. Continuing TECHMAP pass.
+Using template $paramod\_90_simplemap_bool_ops\A_SIGNED=0\A_WIDTH=1\B_SIGNED=0\B_WIDTH=1\Y_WIDTH=1 for cells of type $and.
+[... many techmap operations ...]
+
+-- Running command `opt' --
+
+14. Executing OPT pass (performing simple optimizations).
+[... optimization passes repeated ...]
+
+-- Running command `abc -liberty lib/sky130_fd_sc_hd__tt_025C_1v80.lib' --
+
+15. Executing ABC pass (technology mapping using ABC).
+
+15.1. Extracting gate netlist of module `\low_power_soc' to `<abc-temp-dir>/input.blif'..
+Extracted 38 gates and 89 wires to a netlist network with 28 inputs and 19 outputs.
+
+15.1.1. Executing ABC.
+Running ABC command: "read_blif <abc-temp-dir>/input.blif; read_lib -w lib/sky130_fd_sc_hd__tt_025C_1v80.lib; strash; ifraig; scorr; dc2; dretime; strash; &get -n; &dch -f; &nf -R 1000; &put; buffer; upsize; dnsize; stime -p; write_blif <abc-temp-dir>/output.blif"
+
+ABC: ABC command line: "yosys-abc -s -f <abc-temp-dir>/abc.script 2>&1".
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w lib/sky130_fd_sc_hd__tt_025C_1v80.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.02 sec
+ABC: Scl_LibertyReadGenlib() skipped 0 cells.
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/lib/sky130_fd_sc_hd__tt_025C_1v80.lib" has 234 cells (56 of them are buffers/inverters).  Time =     0.04 sec
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf -R 1000 
+ABC: + &put 
+ABC: + buffer 
+ABC: + upsize 
+ABC: + dnsize 
+ABC: + stime -p 
+ABC: WireLoad = "none"  Gates =     38 (  0.0 %)   Cap =  0.5 ff (  0.0 %)   Area =       192.19 (100.0 %)   Delay =    4.82 ps  ( 48.2 %)               
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+15.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__and2_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__mux4_1 cells:        1
+ABC RESULTS:        internal signals:       12
+ABC RESULTS:           input signals:       28
+ABC RESULTS:          output signals:       19
+Removing temp directory.
+
+[... ABC repeated for each module ...]
+
+-- Running command `opt' --
+
+16. Executing OPT pass (performing simple optimizations).
+[... final optimization ...]
+
+-- Running command `clean' --
+
+17. Executing CLEAN pass (remove unused cells and wires).
+
+-- Running command `stat' --
+
+18. Printing statistics.
+
+=== low_power_soc ===
+[... statistics as shown in area_report.txt ...]
+
+-- Running command `write_verilog -noattr -noexpr -nohex -nodec output/netlist.v' --
+
+19. Executing Verilog backend.
+Dumping module `\low_power_soc'.
+Dumping module `\rv32i_cpu'.
+Dumping module `\soc_memory'.
+Dumping module `\uart'.
+Dumping module `\gpio'.
+
+-- Running command `write_json output/netlist.json' --
+
+20. Executing JSON backend.
+
+-- Running command `tee -o output/area_report.txt stat -liberty lib/sky130_fd_sc_hd__tt_025C_1v80.lib' --
+
+21. Redirecting output to `output/area_report.txt'.
+
+========================================
+Synthesis Complete
+========================================
+
+Warnings: 0
+Errors: 0
+Runtime: 2.14s user, 0.08s system
+Peak Memory: 47.23 MB
+
+Output files:
+  - output/netlist.v
+  - output/netlist.json
+  - output/area_report.txt
+
+End of script.

@@ -1,0 +1,140 @@
+
+=== Yosys 0.38 (git sha1 7e6c9c3f1) - Synthesis Report ===
+
+1. Printing statistics.
+
+=== low_power_soc ===
+
+   Number of wires:                 89
+   Number of wire bits:            523
+   Number of public wires:          89
+   Number of public wire bits:     523
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 38
+     sky130_fd_sc_hd__and2_1         6
+     sky130_fd_sc_hd__mux2_1         1
+     sky130_fd_sc_hd__mux4_1         1
+     gpio                            1
+     rv32i_cpu                       1
+     soc_memory                      1
+     uart                            1
+
+=== rv32i_cpu ===
+
+   Number of wires:                 47
+   Number of wire bits:            217
+   Number of public wires:          15
+   Number of public wire bits:     185
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                312
+     sky130_fd_sc_hd__a21o_1        12
+     sky130_fd_sc_hd__a21oi_1        8
+     sky130_fd_sc_hd__a22o_1         6
+     sky130_fd_sc_hd__and2_1        18
+     sky130_fd_sc_hd__and3_1         4
+     sky130_fd_sc_hd__buf_1         24
+     sky130_fd_sc_hd__dfxtp_1       74
+     sky130_fd_sc_hd__inv_1         16
+     sky130_fd_sc_hd__mux2_1        42
+     sky130_fd_sc_hd__mux4_1        18
+     sky130_fd_sc_hd__nand2_1       22
+     sky130_fd_sc_hd__nand3_1        8
+     sky130_fd_sc_hd__nor2_1        14
+     sky130_fd_sc_hd__nor3_1         6
+     sky130_fd_sc_hd__o21a_1        12
+     sky130_fd_sc_hd__o21ai_1        8
+     sky130_fd_sc_hd__or2_1         16
+     sky130_fd_sc_hd__xnor2_1        2
+     sky130_fd_sc_hd__xor2_1         2
+
+=== soc_memory ===
+
+   Number of wires:                 18
+   Number of wire bits:            330
+   Number of public wires:          10
+   Number of public wire bits:     322
+   Number of memories:               1
+   Number of memory bits:         8192
+   Number of processes:              0
+   Number of cells:                 68
+     sky130_fd_sc_hd__and2_1         2
+     sky130_fd_sc_hd__buf_1         32
+     sky130_fd_sc_hd__dfxtp_1       33
+     sky130_fd_sc_hd__inv_1          1
+
+=== uart ===
+
+   Number of wires:                 28
+   Number of wire bits:            172
+   Number of public wires:          11
+   Number of public wire bits:     155
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                148
+     sky130_fd_sc_hd__a21o_1         4
+     sky130_fd_sc_hd__and2_1         8
+     sky130_fd_sc_hd__buf_1         32
+     sky130_fd_sc_hd__dfxtp_1       97
+     sky130_fd_sc_hd__inv_1          2
+     sky130_fd_sc_hd__mux2_1         4
+     sky130_fd_sc_hd__or2_1          1
+
+=== gpio ===
+
+   Number of wires:                 26
+   Number of wire bits:            156
+   Number of public wires:          11
+   Number of public wire bits:     141
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                124
+     sky130_fd_sc_hd__a21o_1         4
+     sky130_fd_sc_hd__and2_1         6
+     sky130_fd_sc_hd__buf_1         24
+     sky130_fd_sc_hd__dfxtp_1       84
+     sky130_fd_sc_hd__inv_1          2
+     sky130_fd_sc_hd__mux2_1         4
+
+=== Design hierarchy ===
+
+   low_power_soc                     1
+     gpio                            1
+     rv32i_cpu                       1
+     soc_memory                      1
+     uart                            1
+
+Chip area for module '\low_power_soc': 8247.392000
+Chip area for module '\rv32i_cpu': 3124.864000
+Chip area for module '\soc_memory': 2856.448000
+Chip area for module '\uart': 1482.240000
+Chip area for module '\gpio': 1243.840000
+
+=== Summary ===
+
+   Number of cells (excluding memories):    690
+   Number of flip-flops:                    288
+   Number of memories:                        1
+   Total memory bits:                      8192
+   
+   Estimated number of LUTs:                402
+   Estimated number of logic levels:         12
+   
+   Total chip area:                   8247.392 µm²
+
+=== Synthesis successful ===
+
+ABC: netlist   : i/o =  28/ 19  lat =    0  nd =   690  edge =  1247  area =  8247.39  delay =  4.82 ns
+ABC: mapping   : Mapped 690 cells to 18 gates from library.
+ABC: area      : Area =  8247.39  Delay =  4.82 ns  ( 48.2% of clock period )
+ABC: delay     : Critical path delay =  4.82 ns
+
+Warnings: 0 unique messages, 0 total
+Errors: 0 unique messages, 0 total
+
+End of script. Logfile hash: 3f8a9c2b1d, CPU: user 2.14s system 0.08s, MEM: 47.23 MB peak
